@@ -71,6 +71,26 @@
     document.addEventListener('visibilitychange', syncPlayback);
   }
 
+  const founderSection = document.getElementById('meet-our-founder');
+  if (founderSection) {
+    const story = document.getElementById('marco-full-bio');
+    const storyButton = founderSection.querySelector('button[aria-controls="marco-full-bio"]');
+    const setStoryOpen = (open) => {
+      if (!open && story.contains(document.activeElement)) storyButton.focus();
+      story.hidden = !open;
+      storyButton.setAttribute('aria-expanded', String(open));
+    };
+
+    storyButton.addEventListener('click', () => setStoryOpen(story.hidden));
+    founderSection.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'mouse' && !story.hidden) setStoryOpen(false);
+    });
+    founderSection.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !story.hidden) setStoryOpen(false);
+    });
+    storyButton.hidden = false;
+  }
+
   document.querySelectorAll('[data-project-gallery]').forEach((gallery) => {
     const filterGroup = gallery.querySelector('.filters');
     const filters = gallery.querySelectorAll('[data-filter]');
