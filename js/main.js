@@ -91,6 +91,9 @@
       results.textContent = visible === 0 ? 'No projects are published in this category yet.' :
         visible + (visible === 1 ? ' project card shown.' : ' project cards shown.');
     }));
+
+    const requestedCategory = new URLSearchParams(window.location.search).get('category');
+    Array.from(filters).find((button) => button.dataset.filter === requestedCategory)?.click();
   });
 
   document.querySelectorAll('[data-comparison]').forEach((comparison) => {
