@@ -1,50 +1,43 @@
-# Morais Legacy Real Estate — website
+# Morais Legacy Real Estate
 
-Official website for **Morais Legacy Real Estate LLC** (Massachusetts) — *Flip Your Legacy.*
+A static HTML, CSS, and JavaScript website for Morais Legacy Real Estate LLC. The existing Home, About, Services, Portfolio, Contact, and 404 pages are joined by dedicated seller and investor pages. No package installation or build step is needed.
 
-A fast, static, five-page site: plain HTML, CSS and JavaScript with no build step, ready for automatic deployment on Vercel.
+## Preview
 
-## Pages
+Open `index.html` or serve the repository root with a local static server. The Vercel configuration supports clean URLs and static asset caching. Confirm the correct Vercel account, domain, and production branch before deploying.
 
-| File | Page |
-|---|---|
-| `index.html` | Home: hero, services overview, approach, selected work, process, call to action |
-| `about.html` | About: philosophy, founder (Marco Morais), principles, company facts |
-| `services.html` | Construction Management, Project Management, Real Estate Development, Property Acquisition, Real Estate Investment |
-| `portfolio.html` | Project showcase with service filters |
-| `contact.html` | Contact details and inquiry form |
-| `404.html` | Not-found page |
+## Typography and section spacing
 
-## Structure
+Follow the [locked design guidelines](DESIGN-GUIDELINES.md) and run `node --test` to check for typography and section padding regressions. The checks use Node.js and require no package installation.
 
+## Editing content
+
+- Edit copy in the corresponding HTML page. Update the shared navigation and footer in all pages if those links change.
+- The Contact page lists the Dedham office at 770 Legacy Place, Suite 68, Dedham, Massachusetts. The same details appear in the page footers and home-page structured data.
+- The portfolio uses supplied project photos. Each card’s space-delimited `data-category` can include its service, project type, and status. To add an approved project detail page, duplicate `project-template.html`, link the finished page from its card, and remove its draft noindex tag when the page is ready.
+- For approved before-and-after pairs, add the following markup and replace the filenames and descriptions with approved images of the same project.
+
+```html
+<figure class="comparison" data-comparison>
+  <div class="comparison-images">
+    <img src="assets/approved-before.webp" alt="Describe the property before renovation" width="1200" height="900" loading="lazy">
+    <img src="assets/approved-after.webp" alt="Describe the same view after renovation" width="1200" height="900" loading="lazy">
+  </div>
+  <label>Adjust the before-and-after comparison
+    <input type="range" min="0" max="100" value="50">
+  </label>
+</figure>
 ```
-css/styles.css     All styles (brand colours and fonts are set at the top in :root)
-js/main.js         Mobile menu, scroll animations, portfolio filter, contact form
-assets/            Logo, house mark, favicons, social share image
-vercel.json        Clean URLs (/about instead of /about.html) and caching headers
-robots.txt         Search engine rules
-```
 
-## Brand
+## Inquiry delivery
 
-- Colours: gold `#A37E2D`, light gold `#C5A45D`, deep gold `#6E5618`, ivory `#F8F6F0`, espresso `#2B2418`
-- Fonts: Playfair Display (headings) and DM Sans (text), from Google Fonts
+Home, Contact, Sell Your House, and Investors use the shared inquiry form behavior. With a blank `data-endpoint`, each one opens a prefilled draft in the visitor’s email app. The visitor sends it from there. Direct phone and email links are available as a fallback.
 
-## Editing
+For direct delivery, set `data-endpoint` on the appropriate forms to an approved HTTPS service or server-side endpoint. The handler posts multipart form data and expects a successful HTTP response after accepting the inquiry. Set up server-side validation, spam protection, email notifications, and any CRM routing there. Keep credentials in the service configuration. Verify success, failure, and inbox delivery with test data before public use.
 
-- Text: edit the matching `.html` file. The header and footer appear on every page, so change them in all six files.
-- Contact form: by default it opens the visitor's email app addressed to the company email. To send messages directly, set `data-endpoint` on `<form id="contact-form">` in `contact.html` to a form service URL (e.g. Formspree or Web3Forms).
-- Photos: currently stock photography from Unsplash. Replace the `src`/`srcset` URLs with real project photos (ideally saved in `assets/`).
+## Publication checklist
 
-## Before launch — still to confirm
-
-- [ ] Phone `508-441-7387`, email `moraislegacyrealestate@gmail.com` and office `770 Legacy Place, Suite 68, Dedham, MA`
-- [ ] License number (footer shows `License # [pending]`)
-- [ ] Founder biography and portrait for Marco Morais (`about.html`)
-- [ ] Real project names, locations, details and photos (portfolio cards are marked **SAMPLE**)
-- [ ] Contact form delivery (form service or email)
-- [ ] Custom domain, then add `sitemap.xml`, canonical links and the sitemap line in `robots.txt`
-
-## Deployment
-
-Connect this repository to Vercel (Framework preset: **Other**, no build command, output directory: root). Every push to `main` then deploys automatically.
+- Approve founder and team photography and biographies, project data and photos, testimonials, any statistics, and license disclosure.
+- Select a CMS if nontechnical project editing is needed. Confirm the analytics provider and consent configuration before adding tracking.
+- Approve the Privacy Policy and Terms and Conditions with the actual form, analytics, and data-handling configuration.
+- Confirm the production domain, update canonicals and sitemap, and map existing public URLs before a domain move.
