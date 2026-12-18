@@ -5,7 +5,7 @@
 
   const toggle = document.querySelector('.menu-toggle');
   const links = document.getElementById('nav-links');
-  const mobile = window.matchMedia('(max-width: 1140px)');
+  const mobile = window.matchMedia('(max-width: 1200px)');
   const setMenu = (open) => {
     links.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', String(open));
@@ -71,26 +71,6 @@
     document.addEventListener('visibilitychange', syncPlayback);
   }
 
-  const founderSection = document.getElementById('meet-our-founder');
-  if (founderSection) {
-    const story = document.getElementById('marco-full-bio');
-    const storyButton = founderSection.querySelector('button[aria-controls="marco-full-bio"]');
-    const setStoryOpen = (open) => {
-      if (!open && story.contains(document.activeElement)) storyButton.focus();
-      story.hidden = !open;
-      storyButton.setAttribute('aria-expanded', String(open));
-    };
-
-    storyButton.addEventListener('click', () => setStoryOpen(story.hidden));
-    founderSection.addEventListener('pointerleave', (event) => {
-      if (event.pointerType === 'mouse' && !story.hidden) setStoryOpen(false);
-    });
-    founderSection.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !story.hidden) setStoryOpen(false);
-    });
-    storyButton.hidden = false;
-  }
-
   const faqSection = document.querySelector('.faq-topics-section');
   if (faqSection) {
     const topics = faqSection.querySelector('.home-faq-topics');
@@ -148,13 +128,12 @@
   document.querySelectorAll('.inquiry-form').forEach((form) => {
     const status = form.querySelector('.form-status');
     const submit = form.querySelector('[type="submit"]');
-    const endpoint = form.dataset.endpoint;
-    const email = form.dataset.email;
     const steps = Array.from(form.querySelectorAll('[data-step]'));
     const isStaged = steps.length > 0;
     const firstInvalid = (scope) => Array.from(scope.querySelectorAll('input, select, textarea'))
       .find((field) => field.willValidate && !field.validity.valid);
     let currentStep = 0;
+    let attempt;
 
     const showStep = (index, focus = true) => {
       steps.forEach((step, position) => { step.hidden = index !== position; });
@@ -175,50 +154,43 @@
       form.querySelector('[data-back]').addEventListener('click', () => showStep(currentStep - 1));
       showStep(0, false);
     }
-    if (endpoint) form.querySelector('[data-delivery-note]').textContent = 'We’ll use the details you provide to respond to your inquiry.';
-
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      if (form.elements.namedItem('website').value || submit.disabled) return;
+      if (submit.disabled) return;
       const invalid = firstInvalid(form);
       if (invalid) {
         if (isStaged) showStep(steps.indexOf(invalid.closest('[data-step]')), false);
         invalid.reportValidity();
         return;
       }
-      const data = new FormData(form);
-      data.delete('website');
-      if (!endpoint) {
-        const description = Array.from(data.entries(), ([name, value]) => value ? name + ': ' + value : '').filter(Boolean).join('\n\n');
-        const draft = 'mailto:' + email + '?subject=' + encodeURIComponent(form.dataset.subject) + '&body=' + encodeURIComponent(description);
-        status.classList.add('ok');
-        status.textContent = 'Your email app should open a draft. Send it from there to complete your inquiry.';
-        window.location.href = draft;
-        return;
-      }
-
+      const fields = Object.fromEntries(new FormData(form));
+      const fingerprint = JSON.stringify(fields);
+      const buttonLabel = submit.textContent;
       submit.disabled = true;
+      submit.textContent = 'Sending...';
       status.classList.remove('ok');
-      status.textContent = 'Sending…';
+      status.textContent = 'Sending...';
       try {
-        const url = new URL(endpoint, window.location.href);
-        const isLocal = url.origin === window.location.origin && url.protocol === 'http:' &&
-          ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
-        if (url.protocol !== 'https:' && !isLocal) throw new Error('Invalid form endpoint');
-        const response = await fetch(url, {
+        if (!attempt || attempt.fingerprint !== fingerprint) {
+          attempt = { fingerprint, id: crypto.randomUUID(), submittedAt: new Date().toISOString() };
+        }
+        const response = await fetch(form.action, {
           method: 'POST',
-          body: data,
-          headers: { Accept: 'application/json' },
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ kind: form.dataset.inquiryKind, id: attempt.id, submittedAt: attempt.submittedAt, fields }),
           signal: AbortSignal.timeout(15000)
         });
-        if (!response.ok) throw new Error('Form delivery failed');
+        const result = await response.json();
+        if (!response.ok || result.ok !== true) throw new Error('Form delivery failed');
         form.reset();
+        attempt = undefined;
         if (isStaged) showStep(0);
         status.classList.add('ok');
-        status.textContent = 'Thank you. Your inquiry was submitted.';
+        status.textContent = 'Thank you for contacting Morais Legacy Real Estate. Your inquiry has been submitted successfully. Our team will be in touch shortly.';
       } catch {
-        status.textContent = 'We couldn’t confirm delivery. Please email ' + email + ' or call the office.';
+        status.textContent = 'We couldn’t confirm your inquiry. Please try again or call 857-398-1553.';
       } finally {
+        submit.textContent = buttonLabel;
         submit.disabled = false;
       }
     });

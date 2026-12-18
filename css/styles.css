@@ -283,13 +283,14 @@ button, .btn { border-radius: var(--corner-radius); }
   background: var(--sand);
 }
 .about-team-photo img { width: 100%; height: 100%; object-fit: cover; }
-.about-team-photo-placeholder {
-  border-style: dashed;
-  border-color: var(--gold-muted);
-  background: var(--white);
+@media (min-width: 601px) {
+  .about-team-member:nth-child(4):last-child { grid-column: 2; }
 }
 @media (max-width: 600px) {
   .grid-3.about-team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 360px) {
+  .grid-3.about-team-grid { grid-template-columns: minmax(0, 1fr); }
 }
 .about-next { background: var(--espresso); }
 .about-next-layout {
@@ -451,6 +452,11 @@ button, .btn { border-radius: var(--corner-radius); }
 .featured-project-location { color: var(--secondary-text-color); }
 .featured-project-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; border-top: 1px solid var(--gold); color: var(--accent-color); text-decoration: none; }
 .featured-project-link:hover { color: var(--espresso); text-decoration: underline; }
+.featured-projects-priority { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(20px, 4vw, 48px); align-items: start; }
+.featured-projects-priority .featured-project-image img { aspect-ratio: 16 / 10; }
+.featured-projects-list { display: grid; gap: 16px; }
+.featured-projects-list article { padding: clamp(18px, 3vw, 32px); background: #FAF8F3; border-radius: var(--corner-radius); box-shadow: none; }
+.featured-projects-list .featured-project-link { margin-top: 12px; }
 @media (prefers-reduced-motion: no-preference) {
   .featured-project-image img { transition: transform .35s ease; }
   .featured-projects-grid .project:is(:hover, :focus-within) img { transform: scale(1.035); }
@@ -646,25 +652,26 @@ button, .btn { border-radius: var(--corner-radius); }
   .services-contact-copy { margin: -24px 12px 0 24px; }
 }
 
-/* About */
-.founder-feature { background: #FAF8F3; }
-.founder-feature-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: clamp(32px, 5.5vw, 80px); }
-.founder-frame { position: relative; width: min(100% - 14px, 320px); margin: 0 auto; }
-.founder-frame::before { content: ""; position: absolute; inset: 10px 8px -14px -14px; border-inline-start: 1px solid var(--gold-deep); border-block-end: 1px solid var(--gold-deep); pointer-events: none; }
-.founder-headshot { position: relative; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
-.founder-label { display: flex; align-items: center; gap: 16px; }
-.founder-label::before { content: ""; width: clamp(32px, 6vw, 72px); height: 1px; background: var(--gold-deep); }
-.founder-name { margin: 14px 0; }
-.founder-role { color: var(--espresso); }
-.founder-bio { margin-top: 24px; max-width: 58ch; }
-.founder-bio p + p { margin-top: 16px; }
-.btn.founder-story-link { gap: 14px; margin-top: 30px; background: var(--espresso); border-color: var(--espresso); text-transform: none; }
-.btn.founder-story-link:hover { background: var(--bronze-dark); border-color: var(--bronze-dark); }
-.founder-story { margin-top: 56px; }
-.founder-story :is(.founder-bio, p) { max-inline-size: none; }
-.founder-story > a { display: inline-block; margin-top: 24px; }
+/* Project Management */
+.management-hero, .management-consulting { background: #FAF8F3; }
+.management-hero-layout, .management-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); }
+.management-hero-layout { align-items: center; }
+.management-label { display: flex; align-items: center; gap: 12px; }
+.management-label::before { content: ""; flex: 0 0 36px; height: 1px; background: var(--gold-deep); }
+.management-hero h1, .management-split h2 { margin-block: 12px; }
+.management-hero .btn { margin-top: 16px; }
+.management-hero-photo { margin: 0; }
+.management-hero-photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 35%; border-radius: var(--corner-radius); }
+.management-hero-photo figcaption { margin-top: 8px; color: var(--secondary-text-color); }
+.management-topics { border-top: 1px solid var(--gold-muted); }
+.management-topics > div { padding-block: 16px; border-bottom: 1px solid var(--line); }
+.management-topics h3 { margin-bottom: 6px; }
+.management-renovations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.management-renovations .project { border: 1px solid var(--line); box-shadow: none; }
+.management-renovations .link-arrow { margin-top: 8px; }
+.management-split .contact-form-panel { border: 1px solid var(--line); border-radius: var(--corner-radius); }
 @media (max-width: 760px) {
-  .founder-feature-layout { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .featured-projects-priority, .management-hero-layout, .management-split, .management-renovations { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Homepage investor partnerships */
@@ -823,6 +830,7 @@ button, .btn { border-radius: var(--corner-radius); }
 }
 .contact-methods a { color: var(--espresso); overflow-wrap: anywhere; text-underline-offset: 3px; }
 .contact-methods a:hover { color: var(--gold-deep); }
+.contact-email { overflow-wrap: anywhere; }
 .contact-map { display: grid; gap: 9px; justify-items: start; }
 .contact-map iframe {
   display: block;
@@ -1038,7 +1046,7 @@ section[id], article[id], figure[id], form[id] { scroll-margin-top: calc(var(--h
 .comparison-images img + img { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--split)); }
 .comparison input[type="range"] { padding-inline: 0; accent-color: var(--gold-deep); }
 .page-privacy main p + p, .page-terms main p + p { margin-top: 15px; }
-@media (max-width: 1140px) {
+@media (max-width: 1200px) {
   .nav { height: auto; min-height: var(--header-h); flex-wrap: wrap; }
   .site-header nav { order: 3; flex-basis: 100%; }
   .site-header .nav-links { display: flex; position: static; flex-wrap: wrap; padding: 0 0 10px; background: transparent; }
