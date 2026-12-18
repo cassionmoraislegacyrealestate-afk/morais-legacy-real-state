@@ -426,7 +426,6 @@ button, .btn { border-radius: var(--corner-radius); }
   margin: 0 auto 18px;
   background: var(--gold-deep);
 }
-.portfolio-inquiry-copy h2 em { display: block; }
 .portfolio-inquiry-copy p { margin: 16px auto 24px; }
 .portfolio-inquiry-copy .btn { gap: 14px; background: var(--espresso); border-color: var(--espresso); }
 .portfolio-inquiry-copy .btn:hover { background: var(--bronze-dark); border-color: var(--bronze-dark); }
