@@ -55,4 +55,6 @@ The endpoint rejects cross-origin requests and validates the hidden spam field, 
 - Approve founder and team photography and biographies, project data and photos, testimonials, any statistics, and license disclosure.
 - Select a CMS if nontechnical project editing is needed. Confirm the analytics provider and consent configuration before adding tracking.
 - Approve the Privacy Policy and Terms and Conditions with the actual form, analytics, and data-handling configuration.
-- Confirm the production domain, update canonicals and sitemap, and map existing public URLs before a domain move.
+- Confirm HTTPS on `moraislegacyrealestate.com` before promoting the custom-domain SEO release. The canonicals and sitemap use the non-www domain. The Vercel project redirects `www` to the same destination after DNS is connected.
+- At cutover, replace the old website DNS records with the project-specific values in Vercel Domains. Preserve unrelated email and verification records.
+- After publishing on the custom domain, verify the domain in Google Search Console and submit `https://moraislegacyrealestate.com/sitemap.xml`. If Search Console requests a TXT record, use the value shown for that property.

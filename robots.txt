@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-# Sitemap: https://YOUR-DOMAIN/sitemap.xml  (added once the domain is set)
+Sitemap: https://moraislegacyrealestate.com/sitemap.xml
