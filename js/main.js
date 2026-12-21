@@ -20,8 +20,8 @@
       <form method="dialog" class="inquiry-popup-dismiss">
         <button type="submit" aria-label="Close inquiry popup" autofocus>×</button>
       </form>
-      <h2 id="inquiry-popup-title">Let’s talk about <em>your property</em></h2>
-      <p id="inquiry-popup-description">Thinking about selling, renovating, or developing a property? Tell us what you have in mind.</p>
+      <h2 id="inquiry-popup-title">Let’s <em>talk</em></h2>
+      <p id="inquiry-popup-description"><span>Have a project in mind?</span><span>Tell us about it.</span></p>
       <a class="btn" href="/contact.html#contact-form-heading">Contact Our Team <span aria-hidden="true">→</span></a>
     `;
 
