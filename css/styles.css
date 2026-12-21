@@ -435,6 +435,8 @@ button, .btn { border-radius: var(--corner-radius); }
 .project img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 38%; }
 .project figcaption { padding: 18px 24px 24px; color: var(--body-color); }
 .project figcaption :is(h3, h4) { margin: 6px 0 0; }
+.project-address { padding: 24px; background: #FAF8F3; box-shadow: none; }
+.project-address p { margin-top: 6px; }
 #featured-projects { background: var(--white); }
 .featured-projects-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: clamp(28px, 4vw, 48px); }
 .featured-projects-label { display: flex; align-items: center; gap: 12px; }
