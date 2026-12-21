@@ -3,6 +3,41 @@
   'use strict';
   document.documentElement.classList.add('js');
 
+  function scheduleCashOfferPopup() {
+    const storageKey = 'mlre-cash-offer-popup-shown';
+    try {
+      if (sessionStorage.getItem(storageKey)) return;
+    } catch {
+      // The popup can still open when browser storage is disabled.
+    }
+
+    const popup = document.createElement('dialog');
+    if (typeof popup.showModal !== 'function') return;
+    popup.className = 'cash-offer-popup';
+    popup.setAttribute('aria-labelledby', 'cash-offer-popup-title');
+    popup.setAttribute('aria-describedby', 'cash-offer-popup-description');
+    popup.innerHTML = `
+      <form method="dialog" class="cash-offer-popup-dismiss">
+        <button type="submit" aria-label="Close cash offer popup" autofocus>×</button>
+      </form>
+      <h2 id="cash-offer-popup-title">Get a <em>cash offer</em></h2>
+      <p id="cash-offer-popup-description">Tell us about your property and our team will follow up.</p>
+      <a class="btn" href="/sell-your-house.html#cash-offer">Request a Cash Offer <span aria-hidden="true">→</span></a>
+    `;
+
+    window.setTimeout(() => {
+      document.body.append(popup);
+      popup.showModal();
+      try {
+        sessionStorage.setItem(storageKey, '1');
+      } catch {
+        // Dismissal still works when browser storage is disabled.
+      }
+    }, 2000);
+  }
+
+  scheduleCashOfferPopup();
+
   const toggle = document.querySelector('.menu-toggle');
   const links = document.getElementById('nav-links');
   const mobile = window.matchMedia('(max-width: 1200px)');
