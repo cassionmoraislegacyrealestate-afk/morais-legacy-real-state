@@ -934,8 +934,7 @@ section[id], article[id], figure[id], form[id] { scroll-margin-top: calc(var(--h
 .section-head .intro { margin-left: 0; margin-right: 0; }
 .section-head.center .intro { margin-left: auto; margin-right: auto; }
 .footer-summary { margin-top: 10px; }
-.legal-breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-.legal-breadcrumb a { color: inherit; }
+.page-hero .legal-intro { max-inline-size: none; }
 .page-hero .legal-date { margin-top: 14px; }
 .legal-layout { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, 3fr); align-items: start; gap: clamp(28px, 5vw, 72px); }
 .legal-toc { padding: 24px; background: #FAF8F3; border-top: 1px solid var(--gold-muted); }
