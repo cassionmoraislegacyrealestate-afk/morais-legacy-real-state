@@ -3,8 +3,8 @@
   'use strict';
   document.documentElement.classList.add('js');
 
-  function scheduleCashOfferPopup() {
-    const storageKey = 'mlre-cash-offer-popup-shown';
+  function scheduleInquiryPopup() {
+    const storageKey = 'mlre-inquiry-popup-shown';
     try {
       if (sessionStorage.getItem(storageKey)) return;
     } catch {
@@ -13,17 +13,19 @@
 
     const popup = document.createElement('dialog');
     if (typeof popup.showModal !== 'function') return;
-    popup.className = 'cash-offer-popup';
-    popup.setAttribute('aria-labelledby', 'cash-offer-popup-title');
-    popup.setAttribute('aria-describedby', 'cash-offer-popup-description');
+    popup.className = 'inquiry-popup';
+    popup.setAttribute('aria-labelledby', 'inquiry-popup-title');
+    popup.setAttribute('aria-describedby', 'inquiry-popup-description');
     popup.innerHTML = `
-      <form method="dialog" class="cash-offer-popup-dismiss">
-        <button type="submit" aria-label="Close cash offer popup" autofocus>×</button>
+      <form method="dialog" class="inquiry-popup-dismiss">
+        <button type="submit" aria-label="Close inquiry popup" autofocus>×</button>
       </form>
-      <h2 id="cash-offer-popup-title">Get a <em>cash offer</em></h2>
-      <p id="cash-offer-popup-description">Tell us about your property and our team will follow up.</p>
-      <a class="btn" href="/sell-your-house.html#cash-offer">Request a Cash Offer <span aria-hidden="true">→</span></a>
+      <h2 id="inquiry-popup-title">Let’s talk about <em>your property</em></h2>
+      <p id="inquiry-popup-description">Thinking about selling, renovating, or developing a property? Tell us what you have in mind.</p>
+      <a class="btn" href="/contact.html#contact-form-heading">Contact Our Team <span aria-hidden="true">→</span></a>
     `;
+
+    popup.querySelector('a').addEventListener('click', () => popup.close());
 
     window.setTimeout(() => {
       document.body.append(popup);
@@ -36,7 +38,7 @@
     }, 2000);
   }
 
-  scheduleCashOfferPopup();
+  scheduleInquiryPopup();
 
   const toggle = document.querySelector('.menu-toggle');
   const links = document.getElementById('nav-links');
