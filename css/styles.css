@@ -951,7 +951,7 @@ section[id], article[id], figure[id], form[id] { scroll-margin-top: calc(var(--h
 }
 .legal-copy h2 { margin-bottom: 12px; }
 .legal-copy p + p { margin-top: 12px; }
-.cash-offer-popup {
+.inquiry-popup {
   position: fixed;
   inset: 0;
   width: min(480px, calc(100% - 32px));
@@ -965,9 +965,9 @@ section[id], article[id], figure[id], form[id] { scroll-margin-top: calc(var(--h
   color: var(--body-color);
   text-align: center;
 }
-.cash-offer-popup::backdrop { background: rgb(35 25 15 / 60%); }
-.cash-offer-popup-dismiss { display: flex; justify-content: flex-end; }
-.cash-offer-popup-dismiss button {
+.inquiry-popup::backdrop { background: rgb(35 25 15 / 60%); }
+.inquiry-popup-dismiss { display: flex; justify-content: flex-end; }
+.inquiry-popup-dismiss button {
   display: grid;
   place-items: center;
   min-width: 44px;
@@ -978,8 +978,8 @@ section[id], article[id], figure[id], form[id] { scroll-margin-top: calc(var(--h
   color: var(--espresso);
   cursor: pointer;
 }
-.cash-offer-popup h2 { margin-block: 4px 12px; }
-.cash-offer-popup .btn { gap: 12px; margin-top: 20px; }
+.inquiry-popup h2 { margin-block: 4px 12px; }
+.inquiry-popup .btn { gap: 12px; margin-top: 20px; }
 .footer-policy { display: flex; gap: 18px; flex-wrap: wrap; }
 .site-footer a { overflow-wrap: anywhere; }
 .content-card { display: grid; align-content: start; gap: 12px; padding: 24px; background: white; border: 1px solid var(--line); }
