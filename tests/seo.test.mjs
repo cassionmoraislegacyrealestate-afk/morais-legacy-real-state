@@ -14,6 +14,9 @@ test('indexable pages use the custom domain consistently in metadata and sitemap
 
   for (const page of pages) {
     const html = await read(page);
+    const preview = `${origin}/assets/og-logo-transparent.png`;
+    assert.ok(html.includes(`<meta property="og:image" content="${preview}">`), page);
+    assert.ok(html.includes(`<meta name="twitter:image" content="${preview}">`), page);
     const canonical = [...html.matchAll(/<link rel="canonical" href="([^"]+)">/g)];
     if (html.includes('<meta name="robots" content="noindex">')) {
       assert.equal(canonical.length, 0, page);
@@ -22,7 +25,6 @@ test('indexable pages use the custom domain consistently in metadata and sitemap
     const expected = origin + (page === 'index.html' ? '/' : '/' + page.slice(0, -5));
     assert.deepEqual(canonical.map((match) => match[1]), [expected], page);
     assert.ok(html.includes(`<meta property="og:url" content="${expected}">`), page);
-    assert.ok(html.includes(`<meta property="og:image" content="${origin}/assets/og-image.jpg">`), page);
     canonicalUrls.push(expected);
   }
 
