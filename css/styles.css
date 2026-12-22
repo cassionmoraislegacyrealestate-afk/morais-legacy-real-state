@@ -954,33 +954,45 @@ section[id], article[id], figure[id], form[id] { scroll-margin-top: calc(var(--h
 .inquiry-popup {
   position: fixed;
   inset: 0;
-  width: min(480px, calc(100% - 32px));
-  max-height: calc(100% - 32px);
+  width: min(700px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
   margin: auto;
-  padding: clamp(28px, 6vw, 44px);
+  padding: clamp(22px, 5vw, 40px);
   overflow: auto;
-  border: 1px solid var(--gold-muted);
+  border: 3px solid var(--gold);
   border-radius: var(--corner-radius);
-  background: #FAF8F3;
+  background: var(--white);
   color: var(--body-color);
   text-align: center;
 }
-.inquiry-popup::backdrop { background: rgb(35 25 15 / 60%); }
-.inquiry-popup-dismiss { display: flex; justify-content: flex-end; }
+.inquiry-popup::backdrop { background: rgb(35 25 15 / 68%); }
+.inquiry-popup-dismiss { position: absolute; inset-block-start: 8px; inset-inline-end: 8px; }
 .inquiry-popup-dismiss button {
   display: grid;
   place-items: center;
   min-width: 44px;
   min-height: 44px;
-  border: 1px solid var(--line);
+  border: 1px solid transparent;
   border-radius: var(--corner-radius);
-  background: var(--white);
+  background: transparent;
   color: var(--espresso);
   cursor: pointer;
 }
-.inquiry-popup h2 { margin-block: 4px 12px; }
+.inquiry-popup-dismiss button:hover { border-color: var(--line); }
+.inquiry-popup-logo { width: min(230px, 72%); height: auto; margin: 0 auto 12px; }
+.inquiry-popup h2 { margin: 0; }
+.inquiry-popup h2::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 1px;
+  margin: 16px auto;
+  background: var(--gold-deep);
+}
 .inquiry-popup p span { display: block; }
-.inquiry-popup .btn { gap: 12px; margin-top: 20px; }
+.inquiry-popup-actions { display: grid; justify-items: center; gap: 12px; margin-top: 20px; }
+.inquiry-popup .btn { width: min(100%, 400px); gap: 12px; }
+.inquiry-popup-phone { display: inline-flex; align-items: center; min-height: 44px; color: var(--espresso); }
 .footer-policy { display: flex; gap: 18px; flex-wrap: wrap; }
 .site-footer a { overflow-wrap: anywhere; }
 .content-card { display: grid; align-content: start; gap: 12px; padding: 24px; background: white; border: 1px solid var(--line); }

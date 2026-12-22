@@ -20,12 +20,18 @@
       <form method="dialog" class="inquiry-popup-dismiss">
         <button type="submit" aria-label="Close inquiry popup" autofocus>×</button>
       </form>
-      <h2 id="inquiry-popup-title">Let’s <em>talk</em></h2>
-      <p id="inquiry-popup-description"><span>Have a project in mind?</span><span>Tell us about it.</span></p>
-      <a class="btn" href="/contact.html#contact-form-heading">Contact Our Team <span aria-hidden="true">→</span></a>
+      <img class="inquiry-popup-logo" src="/assets/logo.webp" width="443" height="253" alt="Morais Legacy Real Estate">
+      <h2 id="inquiry-popup-title">Ready to sell <em>your property?</em></h2>
+      <p id="inquiry-popup-description"><span>Request a no-obligation cash offer.</span><span>Sell as-is and discuss a closing date that works for you.</span></p>
+      <div class="inquiry-popup-actions">
+        <a class="btn" href="/sell-your-house#cash-offer">Request My Cash Offer <span aria-hidden="true">→</span></a>
+        <a class="inquiry-popup-phone" href="tel:+18573981553">Call (857) 398-1553</a>
+      </div>
     `;
 
-    popup.querySelector('a').addEventListener('click', () => popup.close());
+    popup.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => popup.close());
+    });
 
     window.setTimeout(() => {
       document.body.append(popup);
