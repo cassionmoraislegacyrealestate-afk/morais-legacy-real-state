@@ -91,13 +91,28 @@
     let timer = null;
 
     const advance = () => {
-      slides[index].classList.remove('is-active');
-      index = (index + 1) % slides.length;
-      slides[index].classList.add('is-active');
+      for (let offset = 1; offset < slides.length; offset += 1) {
+        const nextIndex = (index + offset) % slides.length;
+        const next = slides[nextIndex];
+        if (!next.complete) return;
+        if (!next.naturalWidth) continue;
+        slides[index].classList.remove('is-active');
+        next.classList.add('is-active');
+        index = nextIndex;
+        return;
+      }
     };
     const syncPlayback = () => {
       window.clearInterval(timer);
-      timer = hovering && !reducedMotion.matches && !document.hidden ? window.setInterval(advance, 3600) : null;
+      if (!hovering || reducedMotion.matches || document.hidden) {
+        timer = null;
+        return;
+      }
+      hero.querySelectorAll('img[data-src]').forEach((slide) => {
+        slide.src = slide.dataset.src;
+        slide.removeAttribute('data-src');
+      });
+      timer = window.setInterval(advance, 3600);
     };
 
     hero.addEventListener('pointerenter', (event) => {

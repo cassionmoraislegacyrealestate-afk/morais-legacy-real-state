@@ -741,7 +741,7 @@ button, .btn { border-radius: var(--corner-radius); }
 /* Each photo uses a 528 × 474 crop of the original 1672 × 941 reference. */
 .local-expertise-photo {
   aspect-ratio: 528 / 474;
-  background: var(--sand) url("../assets/local-expertise-regions.png") no-repeat var(--region-x) 71.7345% / 316.6667% auto;
+  background: var(--sand) url("../assets/local-expertise-regions.webp") no-repeat var(--region-x) 71.7345% / 316.6667% auto;
 }
 .local-expertise-boston { --region-x: 2.535%; }
 .local-expertise-north { --region-x: 49.913%; }
