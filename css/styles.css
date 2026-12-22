@@ -992,7 +992,7 @@ section[id], article[id], figure[id], form[id] { scroll-margin-top: calc(var(--h
 .inquiry-popup p span { display: block; }
 .inquiry-popup-actions { display: grid; justify-items: center; gap: 12px; margin-top: 20px; }
 .inquiry-popup .btn { width: min(100%, 400px); gap: 12px; }
-.inquiry-popup-phone { display: inline-flex; align-items: center; min-height: 44px; color: var(--espresso); }
+.inquiry-popup-phone { display: inline-flex; align-items: center; min-height: 44px; color: var(--espresso); text-decoration: none; }
 .footer-policy { display: flex; gap: 18px; flex-wrap: wrap; }
 .site-footer a { overflow-wrap: anywhere; }
 .content-card { display: grid; align-content: start; gap: 12px; padding: 24px; background: white; border: 1px solid var(--line); }
